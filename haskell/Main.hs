@@ -7,16 +7,16 @@ import Data.Functor.Contravariant
 import Data.Text qualified as T
 import Data.Text.IO qualified as T
 import Data.Text.Lazy.IO qualified as TL
-import Puzzles.Year2025.Day1 qualified as Year2025.Day1
-import Puzzles.Year2025.Day10 qualified as Year2025.Day10
-import Puzzles.Year2025.Day2 qualified as Year2025.Day2
-import Puzzles.Year2025.Day3 qualified as Year2025.Day3
-import Puzzles.Year2025.Day4 qualified as Year2025.Day4
-import Puzzles.Year2025.Day5 qualified as Year2025.Day5
-import Puzzles.Year2025.Day6 qualified as Year2025.Day6
-import Puzzles.Year2025.Day7 qualified as Year2025.Day7
-import Puzzles.Year2025.Day8 qualified as Year2025.Day8
-import Puzzles.Year2025.Day9 qualified as Year2025.Day9
+import Puzzles.Year2025.Day1 qualified as Y25D1
+import Puzzles.Year2025.Day10 qualified as Y25D10
+import Puzzles.Year2025.Day2 qualified as Y25D2
+import Puzzles.Year2025.Day3 qualified as Y25D3
+import Puzzles.Year2025.Day4 qualified as Y25D4
+import Puzzles.Year2025.Day5 qualified as Y25D5
+import Puzzles.Year2025.Day6 qualified as Y25D6
+import Puzzles.Year2025.Day7 qualified as Y25D7
+import Puzzles.Year2025.Day8 qualified as Y25D8
+import Puzzles.Year2025.Day9 qualified as Y25D9
 import System.Console.Terminal.Size qualified as Terminal.Size
 
 main :: IO ()
@@ -37,16 +37,16 @@ tests =
         [
             ( 2025 :: Word
             ,
-                [ Year2025.Day1.puzzle
-                , Year2025.Day2.puzzle
-                , Year2025.Day3.puzzle
-                , Year2025.Day4.puzzle
-                , Year2025.Day5.puzzle
-                , Year2025.Day6.puzzle
-                , Year2025.Day7.puzzle
-                , Year2025.Day8.puzzle
-                , Year2025.Day9.puzzle
-                , Year2025.Day10.puzzle
+                [ Y25D1.puzzle
+                , Y25D2.puzzle
+                , Y25D3.puzzle
+                , Y25D4.puzzle
+                , Y25D5.puzzle
+                , Y25D6.puzzle
+                , Y25D7.puzzle
+                , Y25D8.puzzle
+                , Y25D9.puzzle
+                , Y25D10.puzzle
                 ]
             )
         ]
