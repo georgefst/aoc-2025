@@ -10,16 +10,16 @@ executable aoc
     hs-source-dirs: .
     other-modules:
         Pre
-        Puzzles.Day1
-        Puzzles.Day2
-        Puzzles.Day3
-        Puzzles.Day4
-        Puzzles.Day5
-        Puzzles.Day6
-        Puzzles.Day7
-        Puzzles.Day8
-        Puzzles.Day9
-        Puzzles.Day10
+        Puzzles.Year2025.Day1
+        Puzzles.Year2025.Day2
+        Puzzles.Year2025.Day3
+        Puzzles.Year2025.Day4
+        Puzzles.Year2025.Day5
+        Puzzles.Year2025.Day6
+        Puzzles.Year2025.Day7
+        Puzzles.Year2025.Day8
+        Puzzles.Year2025.Day9
+        Puzzles.Year2025.Day10
     default-language: GHC2024
     default-extensions:
         BlockArguments

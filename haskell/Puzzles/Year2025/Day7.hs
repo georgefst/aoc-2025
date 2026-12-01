@@ -1,4 +1,4 @@
-module Puzzles.Day7 (puzzle) where
+module Puzzles.Year2025.Day7 (puzzle) where
 
 import Pre
 

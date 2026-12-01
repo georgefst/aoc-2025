@@ -7,16 +7,16 @@ import Data.Functor.Contravariant
 import Data.Text qualified as T
 import Data.Text.IO qualified as T
 import Data.Text.Lazy.IO qualified as TL
-import Puzzles.Day1 qualified as Day1
-import Puzzles.Day10 qualified as Day10
-import Puzzles.Day2 qualified as Day2
-import Puzzles.Day3 qualified as Day3
-import Puzzles.Day4 qualified as Day4
-import Puzzles.Day5 qualified as Day5
-import Puzzles.Day6 qualified as Day6
-import Puzzles.Day7 qualified as Day7
-import Puzzles.Day8 qualified as Day8
-import Puzzles.Day9 qualified as Day9
+import Puzzles.Year2025.Day1 qualified as Year2025.Day1
+import Puzzles.Year2025.Day10 qualified as Year2025.Day10
+import Puzzles.Year2025.Day2 qualified as Year2025.Day2
+import Puzzles.Year2025.Day3 qualified as Year2025.Day3
+import Puzzles.Year2025.Day4 qualified as Year2025.Day4
+import Puzzles.Year2025.Day5 qualified as Year2025.Day5
+import Puzzles.Year2025.Day6 qualified as Year2025.Day6
+import Puzzles.Year2025.Day7 qualified as Year2025.Day7
+import Puzzles.Year2025.Day8 qualified as Year2025.Day8
+import Puzzles.Year2025.Day9 qualified as Year2025.Day9
 import System.Console.Terminal.Size qualified as Terminal.Size
 
 main :: IO ()
@@ -34,24 +34,27 @@ main = do
 tests :: TestTree IO ()
 tests =
     test "tests" pure $
+        [ (2025 :: Word,)
+            [ Year2025.Day1.puzzle
+            , Year2025.Day2.puzzle
+            , Year2025.Day3.puzzle
+            , Year2025.Day4.puzzle
+            , Year2025.Day5.puzzle
+            , Year2025.Day6.puzzle
+            , Year2025.Day7.puzzle
+            , Year2025.Day8.puzzle
+            , Year2025.Day9.puzzle
+            , Year2025.Day10.puzzle
+            ]
+        ] <&> \(show -> yt, puzzles) -> test (T.pack yt) pure $
         enumerate <&> \isRealData@(bool "examples" "real" -> t) ->
             test (T.pack t) pure $
-                [ Day1.puzzle
-                , Day2.puzzle
-                , Day3.puzzle
-                , Day4.puzzle
-                , Day5.puzzle
-                , Day6.puzzle
-                , Day7.puzzle
-                , Day8.puzzle
-                , Day9.puzzle
-                , Day10.puzzle
-                ]
+                puzzles
                     <&> \Puzzle{number = show -> pt, parser, parts, extraTests} ->
                         testLazy
                             (T.pack pt)
                             ( \() -> do
-                                let fp = "../inputs/" <> t <> "/" <> pt
+                                let fp = "../inputs/" <> t <> "/" <> yt <> "/" <> pt
                                 input <-
                                     either (assertFailure . T.pack . ("parse failure: " <>) . errorBundlePretty) pure
                                         . runParser (parser isRealData <* eof) fp
@@ -64,10 +67,10 @@ tests =
                             $ ( finites <&> \(n@(show . succ @Int . fromIntegral -> nt)) ->
                                     test
                                         (T.pack nt)
-                                        (\(_, rs, _) -> golden ("../outputs/" <> t <> "/" <> pt <> "/" <> nt) $ rs n <> "\n")
+                                        (\(_, rs, _) -> golden ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/" <> nt) $ rs n <> "\n")
                                         []
                               )
-                                <> let ts = extraTests isRealData ("../outputs/" <> t <> "/" <> pt <> "/extra/")
+                                <> let ts = extraTests isRealData ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/extra/")
                                     in if null ts
                                         then []
                                         else [testLazy "extra" (\(input, _, os) -> pure (input, os)) ts]

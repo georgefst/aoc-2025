@@ -1,4 +1,4 @@
-module Puzzles.Day4 (puzzle) where
+module Puzzles.Year2025.Day4 (puzzle) where
 
 import Pre
 
@@ -25,7 +25,7 @@ puzzle =
             [ test
                 "round trip"
                 ( \(input, _) -> do
-                    t <- liftIO $ T.readFile if isRealData then "../inputs/real/4" else "../inputs/examples/4"
+                    t <- liftIO $ T.readFile if isRealData then "../inputs/real/2025/4" else "../inputs/examples/2025/4"
                     assertEqual t $ drawGrid (mkGrid input <&> \case InEmpty -> OutEmpty; InRoll -> OutRoll)
                 )
                 []
