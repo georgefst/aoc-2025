@@ -36,7 +36,7 @@ tests :: TestTree IO ()
 tests =
     test "tests" pure $
         [
-            ( 2025 :: Word
+            ( 2025
             ,
                 [ Y25D1.puzzle
                 , Y25D2.puzzle
@@ -51,13 +51,13 @@ tests =
                 ]
             )
         ,
-            ( 2026 :: Word
+            ( 2026
             ,
                 [ Y26D1.puzzle
                 ]
             )
         ]
-            <&> \(show -> yt, puzzles) ->
+            <&> \(show @Word -> yt, puzzles) ->
                 test (T.pack yt) pure $
                     enumerate <&> \isRealData@(bool "examples" "real" -> t) ->
                         test (T.pack t) pure $
