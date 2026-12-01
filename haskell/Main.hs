@@ -46,31 +46,33 @@ tests =
             , Year2025.Day9.puzzle
             , Year2025.Day10.puzzle
             ]
-        ] <&> \(show -> yt, puzzles) -> test (T.pack yt) pure $
-        enumerate <&> \isRealData@(bool "examples" "real" -> t) ->
-            test (T.pack t) pure $
-                puzzles
-                    <&> \Puzzle{number = show -> pt, parser, parts, extraTests} ->
-                        testLazy
-                            (T.pack pt)
-                            ( \() -> do
-                                let fp = "../inputs/" <> t <> "/" <> yt <> "/" <> pt
-                                input <-
-                                    either (assertFailure . T.pack . ("parse failure: " <>) . errorBundlePretty) pure
-                                        . runParser (parser isRealData <* eof) fp
-                                        =<< liftIO (T.readFile fp)
-                                let (rs, os) =
-                                        (lookupHList fst &&& foldHListF (HCons . snd) HNil) $
-                                            mapHListF (\((Fanout (f, Op o))) -> (o &&& id) $ f input) parts
-                                 in pure (input, rs, os)
-                            )
-                            $ ( finites <&> \(n@(show . succ @Int . fromIntegral -> nt)) ->
-                                    test
-                                        (T.pack nt)
-                                        (\(_, rs, _) -> golden ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/" <> nt) $ rs n <> "\n")
-                                        []
-                              )
-                                <> let ts = extraTests isRealData ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/extra/")
-                                    in if null ts
-                                        then []
-                                        else [testLazy "extra" (\(input, _, os) -> pure (input, os)) ts]
+        ]
+            <&> \(show -> yt, puzzles) ->
+                test (T.pack yt) pure $
+                    enumerate <&> \isRealData@(bool "examples" "real" -> t) ->
+                        test (T.pack t) pure $
+                            puzzles
+                                <&> \Puzzle{number = show -> pt, parser, parts, extraTests} ->
+                                    testLazy
+                                        (T.pack pt)
+                                        ( \() -> do
+                                            let fp = "../inputs/" <> t <> "/" <> yt <> "/" <> pt
+                                            input <-
+                                                either (assertFailure . T.pack . ("parse failure: " <>) . errorBundlePretty) pure
+                                                    . runParser (parser isRealData <* eof) fp
+                                                    =<< liftIO (T.readFile fp)
+                                            let (rs, os) =
+                                                    (lookupHList fst &&& foldHListF (HCons . snd) HNil) $
+                                                        mapHListF (\((Fanout (f, Op o))) -> (o &&& id) $ f input) parts
+                                             in pure (input, rs, os)
+                                        )
+                                        $ ( finites <&> \(n@(show . succ @Int . fromIntegral -> nt)) ->
+                                                test
+                                                    (T.pack nt)
+                                                    (\(_, rs, _) -> golden ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/" <> nt) $ rs n <> "\n")
+                                                    []
+                                          )
+                                            <> let ts = extraTests isRealData ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/extra/")
+                                                in if null ts
+                                                    then []
+                                                    else [testLazy "extra" (\(input, _, os) -> pure (input, os)) ts]

@@ -20,34 +20,40 @@ const PUZZLES: [(u32, &[&dyn SomePuzzle]); 1] = [(
 
 fn main() {
     PUZZLES.into_iter().for_each(|(year, puzzles)| {
-    println!("{}", year);
-    [false, true].iter().for_each(|is_real_data| {
-        let t = if *is_real_data { "real" } else { "examples" };
-        println!("  {}", t);
-        puzzles.iter().for_each(|puzzle| {
-            println!("    {}", puzzle.number());
-            let input = fs::read_to_string(format!("../inputs/{}/{}/{}", t, year, puzzle.number()))
-                .expect("no input file");
-            puzzle.with_parts(*is_real_data, &input, &|n, run| {
-                let expected =
-                    fs::read_to_string(format!("../outputs/{}/{}/{}/{}", year, t, puzzle.number(), n))
-                        .expect("no golden file");
-                let expected = expected.trim_end();
-                let start = Instant::now();
-                let output = run();
-                let elapsed = start.elapsed();
-                println!(
-                    "      {}: {}",
-                    n,
-                    if expected == output {
-                        format!("OK ({:?})", elapsed)
-                    } else {
-                        format!("expected {}, got {}", expected, output)
-                    }
-                );
+        println!("{}", year);
+        [false, true].iter().for_each(|is_real_data| {
+            let t = if *is_real_data { "real" } else { "examples" };
+            println!("  {}", t);
+            puzzles.iter().for_each(|puzzle| {
+                println!("    {}", puzzle.number());
+                let input =
+                    fs::read_to_string(format!("../inputs/{}/{}/{}", t, year, puzzle.number()))
+                        .expect("no input file");
+                puzzle.with_parts(*is_real_data, &input, &|n, run| {
+                    let expected = fs::read_to_string(format!(
+                        "../outputs/{}/{}/{}/{}",
+                        year,
+                        t,
+                        puzzle.number(),
+                        n
+                    ))
+                    .expect("no golden file");
+                    let expected = expected.trim_end();
+                    let start = Instant::now();
+                    let output = run();
+                    let elapsed = start.elapsed();
+                    println!(
+                        "      {}: {}",
+                        n,
+                        if expected == output {
+                            format!("OK ({:?})", elapsed)
+                        } else {
+                            format!("expected {}, got {}", expected, output)
+                        }
+                    );
+                });
             });
-        });
-    })
+        })
     })
 }
 
