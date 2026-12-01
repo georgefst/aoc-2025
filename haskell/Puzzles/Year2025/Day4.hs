@@ -11,7 +11,7 @@ puzzle :: Puzzle
 puzzle =
     Puzzle
         { number = 4
-        , parser = const $ (some $ asum $ enumerate <&> \t -> char (inToChar t) $> t) `sepEndBy` newline
+        , parser = const $ some (asum $ enumerate <&> \t -> char (inToChar t) $> t) `sepEndBy` newline
         , parts =
             ( (\g -> countRolls g - countRolls (removeAccessibleRolls $ findAccessible g))
                 . mkGrid
@@ -31,7 +31,7 @@ puzzle =
                 []
             , test
                 "frames"
-                ( \(_, (HCons _ (HCons (_, fmap snd -> frameStream) HNil))) ->
+                ( \(_, HCons _ (HCons (_, fmap snd -> frameStream) HNil)) ->
                     pure $ Seq.fromList $ takeUntil noneAccessible frameStream
                 )
                 let nFrames = if isRealData then 58 else 9

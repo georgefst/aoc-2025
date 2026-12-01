@@ -34,18 +34,21 @@ main = do
 tests :: TestTree IO ()
 tests =
     test "tests" pure $
-        [ (2025 :: Word,)
-            [ Year2025.Day1.puzzle
-            , Year2025.Day2.puzzle
-            , Year2025.Day3.puzzle
-            , Year2025.Day4.puzzle
-            , Year2025.Day5.puzzle
-            , Year2025.Day6.puzzle
-            , Year2025.Day7.puzzle
-            , Year2025.Day8.puzzle
-            , Year2025.Day9.puzzle
-            , Year2025.Day10.puzzle
-            ]
+        [
+            ( 2025 :: Word
+            ,
+                [ Year2025.Day1.puzzle
+                , Year2025.Day2.puzzle
+                , Year2025.Day3.puzzle
+                , Year2025.Day4.puzzle
+                , Year2025.Day5.puzzle
+                , Year2025.Day6.puzzle
+                , Year2025.Day7.puzzle
+                , Year2025.Day8.puzzle
+                , Year2025.Day9.puzzle
+                , Year2025.Day10.puzzle
+                ]
+            )
         ]
             <&> \(show -> yt, puzzles) ->
                 test (T.pack yt) pure $
@@ -66,7 +69,7 @@ tests =
                                                         mapHListF (\((Fanout (f, Op o))) -> (o &&& id) $ f input) parts
                                              in pure (input, rs, os)
                                         )
-                                        $ ( finites <&> \(n@(show . succ @Int . fromIntegral -> nt)) ->
+                                        $ ( finites <&> \n@(show . succ @Int . fromIntegral -> nt) ->
                                                 test
                                                     (T.pack nt)
                                                     (\(_, rs, _) -> golden ("../outputs/" <> yt <> "/" <> t <> "/" <> pt <> "/" <> nt) $ rs n <> "\n")

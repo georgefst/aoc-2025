@@ -179,7 +179,7 @@ listIndex n =
             x : xs -> if n == 0 then Just x else listIndex (n - 1) xs
 
 allUnorderedPairs :: Bool -> [a] -> [(a, a)]
-allUnorderedPairs diagonals = concat . join (zipWith (flip $ map . (,)) . (bool tail toList diagonals) . tails)
+allUnorderedPairs diagonals = concat . join (zipWith (flip $ map . (,)) . bool tail toList diagonals . tails)
 
 adjacentPairs :: [b] -> [(b, b)]
 adjacentPairs = \case
@@ -204,7 +204,7 @@ drawTree = T.unlines . draw
             "│" : shift_ "├─ " "│  " (draw t) <> drawSubTrees ts
         shift_ first_ other = zipWith (<>) (first_ : repeat other)
 
-type PuzzleParts input = HListF ((Fanout ((->) input) (Op Text)))
+type PuzzleParts input = HListF (Fanout ((->) input) (Op Text))
 infixr 9 /\\
 (/\\) :: (input -> output, output -> Text) -> PuzzleParts input outputs -> PuzzleParts input (output : outputs)
 (/\\) (f, o) = HConsF $ Fanout (f, Op o)
@@ -248,7 +248,7 @@ foldHListF0 f e = \case
     HNilF -> e
     HConsF x xs -> f x $ foldHListF0 f e xs
 mapHListF :: (forall a. f a -> g a) -> HListF f as -> HListF g as
-mapHListF t = foldHListF (\x r -> HConsF (t x) $ r) HNilF
+mapHListF t = foldHListF (HConsF . t) HNilF
 
 lookupHList :: (forall a. f a -> r) -> HListF f as -> Finite (Length as) -> r
 lookupHList f = \case

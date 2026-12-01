@@ -13,7 +13,7 @@ puzzle =
             line1 <- some $ (single '.' $> False) <|> (single 'S' $> True)
             start <- maybe (fail "start not found") (pure . fst) $ find snd $ zip [0 ..] line1
             void newline
-            rows <- (some $ (single '.' $> False) <|> (single '^' $> True)) `sepEndBy1` newline
+            rows <- some ((single '.' $> False) <|> (single '^' $> True)) `sepEndBy1` newline
             let splitters = map (IS.fromList . map fst . filter snd . zip [0 ..]) rows
             pure (start, splitters)
         , parts =
@@ -36,7 +36,7 @@ puzzle =
                                 ( \beams splitters ->
                                     IM.fromListWith (+) . concat $ flip map (IM.toList beams) \(x, n) -> do
                                         let hit = x `IS.member` splitters
-                                        zip (if hit then [x - 1, x + 1] else [x]) (repeat n)
+                                        map (,n) (if hit then [x - 1, x + 1] else [x])
                                 )
                                 (IM.singleton start (1 :: Int))
                    )

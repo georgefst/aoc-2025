@@ -27,7 +27,7 @@ puzzle =
                 maybe (error "no solution") length
                     . firstJust (firstJust (\(s, ls) -> guard (allOff ls) $> s))
                     $ flip iterate [([], lights)] \ls ->
-                        concatMap (\s -> map (\(ss, l) -> (s : ss, applySwitch s l)) ls) switches
+                        concatMap (\s -> map (bimap (s :) (applySwitch s)) ls) switches
             )
                 /\ nil
         , extraTests = mempty
@@ -44,7 +44,7 @@ newtype Lights = Lights (IM.IntMap Light)
     deriving (Eq, Ord, Show)
     deriving newtype (NFData)
 allOff :: Lights -> Bool
-allOff (Lights ls) = all (== Off) $ map snd $ IM.toList ls
+allOff (Lights ls) = all ((== Off) . snd) $ IM.toList ls
 
 newtype Switch = Switch [Int]
     deriving (Eq, Ord, Show)
