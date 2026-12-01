@@ -20,6 +20,7 @@ executable aoc
         Puzzles.Year2025.Day8
         Puzzles.Year2025.Day9
         Puzzles.Year2025.Day10
+        Puzzles.Year2026.Day1
     default-language: GHC2024
     default-extensions:
         BlockArguments

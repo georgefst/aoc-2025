@@ -17,6 +17,7 @@ import Puzzles.Year2025.Day6 qualified as Y25D6
 import Puzzles.Year2025.Day7 qualified as Y25D7
 import Puzzles.Year2025.Day8 qualified as Y25D8
 import Puzzles.Year2025.Day9 qualified as Y25D9
+import Puzzles.Year2026.Day1 qualified as Y26D1
 import System.Console.Terminal.Size qualified as Terminal.Size
 
 main :: IO ()
@@ -47,6 +48,12 @@ tests =
                 , Y25D8.puzzle
                 , Y25D9.puzzle
                 , Y25D10.puzzle
+                ]
+            )
+        ,
+            ( 2026 :: Word
+            ,
+                [ Y26D1.puzzle
                 ]
             )
         ]
