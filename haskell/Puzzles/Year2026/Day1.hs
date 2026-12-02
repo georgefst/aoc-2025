@@ -8,7 +8,10 @@ puzzle =
         { number = 1
         , parser = const $ (digitsToInt @Int . toList) <<$>> (some1 digit `sepEndBy` newline)
         , parts =
-            (product . map fst . take 3 . sortOn (Down . snd) . map (head &&& length) . group . sort)
+            (product . cratesOn Down)
                 /\ nil
         , extraTests = mempty
         }
+
+cratesOn :: (Ord a) => (Int -> a) -> [Int] -> [Int]
+cratesOn f = map fst . take 3 . sortOn (f . snd) . map (head &&& length) . group . sort
