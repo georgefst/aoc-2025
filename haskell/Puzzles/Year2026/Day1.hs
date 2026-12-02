@@ -9,6 +9,7 @@ puzzle =
         , parser = const $ (digitsToInt @Int . toList) <<$>> (some1 digit `sepEndBy` newline)
         , parts =
             (product . cratesOn Down)
+                /\ (product . cratesOn id)
                 /\ nil
         , extraTests = mempty
         }
