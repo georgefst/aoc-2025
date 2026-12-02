@@ -116,9 +116,9 @@ import Data.Functor
 import Data.Functor.Compose (Compose (Compose), getCompose)
 import Data.Functor.Contravariant
 import Data.Kind (Constraint, Type)
-import Data.List (List, genericLength, sortOn, transpose)
+import Data.List (List, genericLength, sort, sortOn, transpose)
 import Data.List.Extra (dropEnd, enumerate, firstJust, notNull, splitOn)
-import Data.List.NonEmpty (NonEmpty ((:|)), nonEmpty, some1, tail, tails)
+import Data.List.NonEmpty (NonEmpty ((:|)), group, nonEmpty, some1, tail, tails)
 import Data.Maybe
 import Data.Ord
 import Data.Sequence (Seq)
